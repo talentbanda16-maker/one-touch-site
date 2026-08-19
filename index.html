@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>One Touch Daily Site Reports</title>
+    <link rel="stylesheet" href="css/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+    <div id="app">
+        <!-- Header -->
+        <header id="app-header" class="hidden">
+            <h1>One Touch Reports</h1>
+            <div style="display: flex; gap: 1rem; align-items: center;">
+                <span id="user-display-role" class="user-badge">Role</span>
+                <button id="logout-btn" style="width: auto; padding: 0.4rem 0.8rem; background: #ef4444; font-size: 0.85rem;">Logout</button>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main style="padding: 1.5rem; flex: 1;">
+            
+            <!-- LOGIN VIEW -->
+            <section id="login-view" class="card" style="max-width: 400px; margin: 4rem auto;">
+                <h2 style="margin-bottom: 1.5rem; color: var(--primary);">System Login</h2>
+                <form id="login-form">
+                    <label for="username">Username / Role ID</label>
+                    <input type="text" id="username" placeholder="e.g., boss, foreman1, she1, storeman1" required>
+                    
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter password" required>
+                    
+                    <button type="submit">Login to App</button>
+                </form>
+                <div style="margin-top: 1rem; font-size: 0.8rem; color: #64748b;">
+                    <p><strong>Demo Logins:</strong></p>
+                    <p>Boss: <code>boss</code> / <code>admin123</code></p>
+                    <p>Foreman: <code>foreman1</code> / <code>site123</code></p>
+                    <p>SHE Officer: <code>she1</code> / <code>site123</code></p>
+                    <p>Storeman: <code>storeman1</code> / <code>site123</code></p>
+                </div>
+            </section>
+
+            <!-- STAFF SUBMISSION VIEW -->
+            <section id="staff-view" class="hidden">
+                <div class="card">
+                    <h2 id="staff-welcome-title" style="margin-bottom: 1rem;">Daily Site Submission</h2>
+                    <form id="submission-form">
+                        <div style="background: #f8fafc; padding: 1rem; border-radius: 6px; margin-bottom: 1.5rem; border: 1px solid #e2e8f0;">
+                            <h3 style="font-size: 0.95rem; margin-bottom: 0.75rem; color: #1e3a8a;">Project Metadata</h3>
+                            
+                            <label for="select-site">Project Name</label>
+                            <input type="text" id="select-site" placeholder="e.g., Datvest PSC Pension Fund Chadcombe" required style="margin-bottom: 0.75rem;">
+
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 0.75rem;">
+                                <div>
+                                    <label for="input-location">Project Location</label>
+                                    <input type="text" id="input-location" value="Harare" required>
+                                </div>
+                                <div>
+                                    <label for="input-contractor">Main Contractor</label>
+                                    <input type="text" id="input-contractor" value="Reegul Contractors" required>
+                                </div>
+                            </div>
+
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+                                <div>
+                                    <label for="input-week">Reporting Week</label>
+                                    <input type="text" id="input-week" placeholder="e.g., 15" required>
+                                </div>
+                                <div>
+                                    <label for="input-period">Reporting Period</label>
+                                    <input type="text" id="input-period" placeholder="e.g., (2 Weeks) 24 July - 07 August" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <label for="select-phase">Project Phase</label>
+                        <select id="select-phase" required style="margin-bottom: 1rem;">
+                            <option value="">-- Choose Phase --</option>
+                            <option value="Phase 1">Phase 1</option>
+                            <option value="Phase 2">Phase 2</option>
+                        </select>
+
+                        <!-- Dynamic Form Fields Injected Here -->
+                        <div id="role-specific-fields"></div>
+
+                        <button type="submit" style="background-color: var(--success); margin-top: 1rem;">Submit Daily Update</button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- BOSS DASHBOARD VIEW -->
+            <section id="boss-view" class="hidden">
+                <div class="card">
+                    <h2>Boss Management & Report Generator</h2>
+                    <p style="margin-bottom: 1.5rem; color: #64748b;">Compile submissions into the official One Touch layout matching the official standard.</p>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1.5rem;">
+                        <div>
+                            <label>Select Site</label>
+                            <select id="boss-filter-site">
+                                <option value="Datvest PSC Pension Fund Chadcombe Mixed Development">Datvest Chadcombe Mixed Development</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Report Date</label>
+                            <input type="date" id="boss-filter-date" value="2026-08-07">
+                        </div>
+                    </div>
+                    
+                    <button id="generate-report-btn" style="margin-bottom: 1.5rem;">Compile & Preview Report</button>
+                </div>
+
+                <!-- Generated Report Draft Preview -->
+                <div id="report-preview-card" class="card hidden" style="border: 2px dashed var(--accent);">
+                    <h3>Official Layout Report Preview</h3>
+                    <div id="report-output-container" style="background: white; padding: 2rem; margin-top: 1rem; border: 1px solid var(--border-color); overflow-x: auto;">
+                        <!-- Assembled Report Injected Here -->
+                    </div>
+                    
+                    <div class="manager-actions" style="margin-top: 1.5rem; display: flex; gap: 1rem;">
+                        <button type="button" id="btn-toggle-edit">✏️ Edit Report Content</button>
+                        <button type="button" id="export-pdf-btn" style="background-color: var(--primary);">🖨️ Print / Export PDF Document</button>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Pure JS Scripts -->
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/forms.js"></script>
+    <script src="js/boss.js"></script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+:root {
+    --primary: #1e3a8a;
+    --primary-dark: #1e293b;
+    --accent: #2563eb;
+    --success: #16a34a;
+    --warning: #ca8a04;
+    --danger: #dc2626;
+    --bg-light: #f8fafc;
+    --text-main: #334155;
+    --border-color: #cbd5e1;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+    background-color: var(--bg-light);
+    color: var(--text-main);
+    line-height: 1.5;
+}
+
+#app {
+    max-width: 1200px;
+    margin: 0 auto;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.hidden { display: none !important; }
+
+.card {
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    margin-bottom: 1.5rem;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-top: 0.75rem;
+    margin-bottom: 0.25rem;
+    font-size: 0.9rem;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+button {
+    background-color: var(--accent);
+    color: white;
+    font-weight: 600;
+    padding: 0.75rem 1.5rem;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    width: 100%;
+    font-size: 1rem;
+    transition: background 0.2s;
+}
+
+button:hover { background-color: #1d4ed8; }
+
+header {
+    background-color: var(--primary);
+    color: white;
+    padding: 1rem 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 { font-size: 1.25rem; }
+
+.user-badge {
+    background: rgba(255, 255, 255, 0.15);
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+}
+
+.report-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+}
+
+.report-table th, .report-table td {
+    border: 1px solid var(--border-color);
+    padding: 8px;
+    text-align: left;
+}
+
+.report-table th {
+    background-color: #f1f5f9;
+    color: var(--primary-dark);
+}
+@media print {
+    /* Hide buttons and navigation during print */
+    button, .manager-actions, nav, header {
+        display: none !important;
+    }
+
+    /* Strip out editing visual indicators during print */
+    .report-edit-mode, [contenteditable="true"] {
+        border-bottom: none !important;
+        background-color: transparent !important;
+    }
+}
+/* ==========================================
+   1. Base Styles (Default for Mobile Phones)
+   ========================================== */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 16px;
+    font-size: 16px;
+}
+
+.container {
+    display: flex;
+    flex-direction: column; /* Stack items vertically on mobile */
+    gap: 16px;
+}
+
+.card {
+    background-color: #f4f4f4;
+    padding: 16px;
+    border-radius: 8px;
+}
+
+
+/* ==========================================
+   2. Tablets and Medium Devices (Min-Width: 768px)
+   ========================================== */
+@media (min-width: 768px) {
+    body {
+        padding: 24px;
+    }
+
+    .container {
+        flex-direction: row; /* Switch to side-by-side layout */
+        flex-wrap: wrap;
+    }
+
+    .card {
+        flex: 1 1 calc(50% - 16px); /* Two cards per row */
+    }
+}
+
+
+/* ==========================================
+   3. Desktops and Large Screens (Min-Width: 1024px)
+   ========================================== */
+@media (min-width: 1024px) {
+    body {
+        max-width: 1200px;
+        margin: 0 auto; /* Center content on wide screens */
+        padding: 32px;
+    }
+
+    .card {
+        flex: 1 1 calc(33.333% - 16px); /* Three cards per row */
+    }
+}
